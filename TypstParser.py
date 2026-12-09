@@ -10,9 +10,8 @@ class TypstMathParser:
     MATH_START = '<typst_math_start>'
     MATH_END = '<typst_math_end>'
 
-    id2type = {}
-
     def __init__(self):
+        self.id2type = {}
         # setup listener
         self.matherror = MathErrorListener()
 

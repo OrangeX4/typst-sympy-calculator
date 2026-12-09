@@ -103,6 +103,10 @@ def get_default_calculator(calculator: TypstCalculator = None, complex_number: b
         return a * b
 
     @mp_op()
+    def convert_dot(a, b):
+        return a * b
+
+    @mp_op()
     def convert_times_dot(a, b):
         return a * b
 

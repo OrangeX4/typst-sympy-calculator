@@ -1,10 +1,16 @@
-import os
+"""Regenerate the checked-in parser with the matching ANTLR release."""
+import argparse
+from pathlib import Path
+import subprocess
+
 
 if __name__ == '__main__':
-    # Get relative path of the root directory of the project
-    rdir = os.popen('git rev-parse --git-dir').read()
-    rel_path = os.path.dirname(rdir)
-    # Change to that path and run the file
-    if rel_path != '':
-        os.chdir(rel_path)
-    os.system('java -jar antlr-4.7.2-complete.jar TypstGrammar.g4 -o gen')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--jar', type=Path, required=True,
+                        help='Path to antlr-4.13.2-complete.jar')
+    args = parser.parse_args()
+    subprocess.run(
+        ['java', '-jar', str(args.jar.resolve()), 'TypstGrammar.g4', '-o', 'gen'],
+        cwd=Path(__file__).resolve().parents[1],
+        check=True,
+    )

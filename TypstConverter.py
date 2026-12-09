@@ -105,6 +105,14 @@ class TypstMathPrinter(StrPrinter):
         else:
             return base + '^' + '(' + self.doprint(e) + ')'
     
+    def _print_Piecewise(self, expr):
+        rows = []
+        for value, condition in expr.args:
+            label = ('"otherwise"' if condition == sympy.true
+                     else '"if" ' + self._print(condition))
+            rows.append(self._print(value) + ' & ' + label)
+        return 'cases(' + ', '.join(rows) + ')'
+
     def _print_And(self, expr):
         return ' and '.join([self.doprint(item) for item in expr.args])
 
@@ -117,10 +125,9 @@ class TypstMathPrinter(StrPrinter):
 
 class TypstMathConverter(object):
 
-    id2type = {}
-    id2func = {}
-
     def __init__(self) -> None:
+        self.id2type = {}
+        self.id2func = {}
         self.parser = TypstMathParser()
         self.printer = TypstMathPrinter()
 
