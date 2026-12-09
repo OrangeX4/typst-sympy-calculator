@@ -368,10 +368,10 @@ def convert_sum(expr, args):
 
 ## Contributing
 
-1. Clone it by `git clone https://github.com/OrangeX4/typst-calculator.git`
+1. Clone it by `git clone https://github.com/OrangeX4/typst-sympy-calculator.git`
 2. Install dependencies by `pip install -r requirements.txt`
-3. Compile ANTLR grammar by `python ./scripts/compile.py`
-4. Debug or add your code with `TypstCalculatorServer.py` or `TypstCalculator.py`, etc...
+3. When editing the grammar, download [ANTLR 4.13.2](https://www.antlr.org/download/antlr-4.13.2-complete.jar), install Java, and run `python ./scripts/compile.py --jar /path/to/antlr-4.13.2-complete.jar`.
+4. Run `python -m unittest discover -s tests` before submitting changes.
 
 It is welcome to create an issue or pull request.
 
